@@ -43,4 +43,28 @@ if st.button("Analizar Mensaje"):
 
         if total == 0:
             st.info("No conozco estas palabras. Entrename primero")
-            
+        else:
+            col1, col2 = st.columns(2)
+            prob_tox = s_tox / total
+            prob_pro = s_pro / total
+
+            with col1:
+                st.metric("Nivel Tóxico ", f"{prob_tox:.1%}")
+            with col2:
+                st.metric("Nivel Amigable ", f"{prob_pro:.1%}")
+
+            df = pd.DataFrame({
+                'Categoría': ['Tóxico', 'Amigable'],
+                'Puntos': [s_tox, s_pro]
+            })
+            st.bar_chart(df, x='Categoría', y='Puntos', color='Categoría')
+
+            with st.expander("¿Por qué dice esto la IA?"):
+                st.write("Palabras clave detectadas:")
+                st.write(explicacion)
+
+                st.divider()
+                if prob_tox > 0.5:
+                    st.error("VEREDICTO FINAL: EL MENSAJE ES TÓXICO")
+                else:
+                    st.success("VEREDICTO FINAL: EL MENSAJE ES AMIGABLE")

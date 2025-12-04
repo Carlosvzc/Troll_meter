@@ -51,6 +51,6 @@ class TrollBrain:
     def cargar_memoria(self):
         if os.path.exists(self.data_path):
             with open(self.data_path, 'r') as f:
-                datos = json
+                datos = json.load(f)
                 self.vocab_toxico = datos.get("toxico", {})
                 self.vocab_pro = datos.get("pro", {})
